@@ -19,7 +19,7 @@ my own stored reminders, or change what the daily reminder contains; the
 assistant replies with a confirmation. Texts from any other phone number are
 ignored and never answered. No marketing, no third-party recipients, no lead
 generation, no shared or purchased phone numbers. Expected volume: about 1-10
-messages per day. Source code and documentation: [https://github.com/USERNAME/REPO]
+messages per day. Source code and documentation: https://github.com/ryfran/personal-assistant
 
 
 MESSAGE FLOW / HOW THE END USER CONSENTS (CALL TO ACTION)
@@ -32,7 +32,7 @@ the software only ever sends to, and only responds to, this one configured
 number. I can opt out at any time by replying STOP (Twilio opt-out handling
 is enabled on the Messaging Service) or by turning the service off.
 The opt-in process is documented publicly at:
-[https://github.com/USERNAME/REPO#sms-consent-and-opt-out]
+https://github.com/ryfran/personal-assistant#sms-consent-and-opt-out
 
 
 SAMPLE MESSAGE 1 (daily reminder)
