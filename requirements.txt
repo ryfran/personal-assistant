@@ -1,0 +1,6 @@
+anthropic>=2.25,<3
+flask>=3.0,<4
+requests>=2.31,<3
+python-dotenv>=1.0,<2
+tzdata>=2024.1      # time-zone data; Windows has none built in
+pytest>=7.4         # tests only

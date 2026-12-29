@@ -1,0 +1,15 @@
+We are building what will ultimately become an agentic personal assistant application that communicates with the user solely via text. In the future, the app will be integrated with calendars, contact lists, etc. To begin, let's build a simple text-based interface, where essentially 3 types of communication happen. First, a "reminder" type message can be sent to the user's cell phone from the agent. This message is delivered daily at a set time and formatted very precisely to contain sections specified by the user. Here is an example, which should be built into the app by default.
+
+- Professional networking. A small database of connections, their contact information (optional), a preferred frequency/priority will be maintained by the application, and the user will be prompted in the daily message to reach out to one or more of these connections. The agent will manage the list such that each connection is contacted at the desired frequency. The user can respond to confirm that a connection was contacted. 
+
+The second type of communication is a request from the user to the agent, also received via text message. This request can be to change the formatting of an existing section, add new sections to the daily reminder, or add/remove information from the databases supporting existing sections. Here is an example, which should be built by default into the app.
+
+- Add a quote from a great work of literature or leading thinker to the bottom of the reminder test each day.
+
+The third type of communication is a response from agent to user, describing changes made to the user's assistant app and daily message or answering questions the user has about the information in the app.
+
+The app should be built for modularity and customization. The goal is the allow the user to continue iterating and building their own version of the app as they interact with it each day. This will be very similar to forking a repo, where each instance of the app is a custom product built off of a master codebase, which you are building now.
+
+The master codebase should be able to collect data from the custom forks and implement changes/upgrades based on user requests that are particularly useful. Basically, the master codebase should be the most flexible version of the app that optimally streamlines the experience of each user that forks it.
+
+As far as possible, the app should be built with robust software engineering principles, including unit testing, basic security measures, and human-readable code with sufficient commenting to explain the processes.

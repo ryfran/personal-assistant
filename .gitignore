@@ -1,0 +1,13 @@
+# Secrets and per-instance data - never commit
+.env
+instance/
+*.db
+
+# Python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Large local binaries
+claude.exe
