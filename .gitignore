@@ -11,3 +11,6 @@ __pycache__/
 
 # Large local binaries
 claude.exe
+
+# Claude Code personal settings
+.claude/settings.local.json
