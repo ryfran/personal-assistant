@@ -10,7 +10,7 @@ def test_nothing_sent_before_opt_in(assistant, channel):
 
 
 def test_other_texts_before_opt_in_get_join_prompt(assistant):
-    assert assistant.handle_inbound(OWNER, "help") == consent.NOT_SUBSCRIBED
+    assert assistant.handle_inbound(OWNER, "add Jane") == consent.NOT_SUBSCRIBED
     assert store.list_connections(assistant.db) == []
 
 
@@ -57,3 +57,9 @@ def test_consent_changes_are_logged(assistant):
     assistant.handle_inbound(OWNER, "stop")
     actions = [r["action"] for r in assistant.db.query("SELECT action FROM change_log WHERE source='sms'")]
     assert actions == ["opt_in", "opt_out"]
+
+
+def test_help_before_opt_in_uses_registered_line(assistant):
+    reply = assistant.handle_inbound(OWNER, "HELP")
+    assert reply == consent.HELP_COMPLIANCE + "\nText JOIN to start your daily reminder."
+    assert not consent.is_opted_in(assistant.db)

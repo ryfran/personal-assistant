@@ -6,7 +6,8 @@ message, pausing) so they are instant, free and work even without an API
 key. Anything not recognised returns None and is passed to the agent.
 
 Recognised texts (case-insensitive):
-  HELP | ?                      - what you can text
+  HELP | INFO | ?               - registered help line + short command list
+  COMMANDS                      - detailed command list
   PREVIEW | TODAY               - show today's message (without sending)
   DONE 1 | DONE 1 2 | DONE Jane - confirm you reached out
   CONNECTIONS                   - list connections and when they're due
@@ -25,6 +26,7 @@ import re
 from datetime import date
 
 from pa import store
+from pa.consent import HELP_COMPLIANCE, HELP_KEYWORDS
 from pa.db import Database
 from pa.reminder import build_reminder
 
@@ -42,6 +44,17 @@ Or just ask, e.g. "add Sam Lee, sam@x.com, every 2 months" or "move the quote to
 HELP_NO_LLM_EXTRA = """
 ADD Jane Smith, jane@x.com, every 30 days, high priority
 REMOVE Jane Smith"""
+
+HELP_COMMANDS_LLM = "Commands: DONE 1, PREVIEW, CONNECTIONS, SECTIONS, PAUSE/RESUME. Or just ask me in plain English."
+HELP_COMMANDS_NO_LLM = (
+    "Commands: DONE 1, PREVIEW, CONNECTIONS, SECTIONS, PAUSE/RESUME, ADD Name, REMOVE Name. "
+    "Text COMMANDS for details."
+)
+
+
+def help_reply(llm_available: bool) -> str:
+    """The HELP response: the carrier-registered line, then a short command list."""
+    return HELP_COMPLIANCE + "\n" + (HELP_COMMANDS_LLM if llm_available else HELP_COMMANDS_NO_LLM)
 
 _DONE_RE = re.compile(r"^(?:done|did|contacted|reached out to)\s*[:\-]?\s*(.+)$", re.IGNORECASE)
 _ADD_RE = re.compile(r"^add\s+(?:connection\s+|contact\s+)?(.+)$", re.IGNORECASE)
@@ -141,7 +154,9 @@ def try_handle(db: Database, text: str, today: date, llm_available: bool, llm=No
     t = text.strip()
     low = t.lower().rstrip(".!")
 
-    if low in ("help", "?", "commands"):
+    if low in HELP_KEYWORDS:
+        return help_reply(llm_available)
+    if low in ("commands", "command list"):
         return HELP_TEXT + (HELP_LLM_EXTRA if llm_available else HELP_NO_LLM_EXTRA)
     if low in ("preview", "today"):
         return build_reminder(db, today, commit=False, llm=llm)

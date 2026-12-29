@@ -46,7 +46,7 @@ def test_strangers_are_ignored(assistant, channel):
 
 def test_owner_gets_reply_and_texts_are_logged(assistant, channel):
     assistant.reply_to("+1 (206) 555-0123", "help")
-    assert channel.sent[0][1].startswith("Things you can text me")
+    assert channel.sent[0][1].startswith("Personal Assistant: your personal daily reminder service.")
     kinds = [(m["direction"], m["kind"]) for m in assistant.db.query("SELECT * FROM messages")]
     assert kinds == [("in", "request"), ("out", "response")]
 
@@ -222,7 +222,7 @@ def test_server_accepts_signed_request_and_replies(twilio_assistant):
     resp = app.test_client().post("/sms", data=params, headers={"X-Twilio-Signature": sig})
     assert resp.status_code == 200 and b"<Response>" in resp.data
     _wait_for_worker(app)
-    assert twilio_assistant.channel.sent[0][1].startswith("Things you can text me")
+    assert twilio_assistant.channel.sent[0][1].startswith("Personal Assistant: your personal daily reminder service.")
 
 
 def test_health(twilio_assistant):

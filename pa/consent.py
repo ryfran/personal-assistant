@@ -25,6 +25,15 @@ JOIN_KEYWORDS = {"join", "subscribe"}
 # Twilio's default opt-out and opt-in keywords.
 STOP_KEYWORDS = {"stop", "stopall", "unsubscribe", "cancel", "end", "quit", "revoke", "optout"}
 RESTART_KEYWORDS = {"start", "unstop", "yes"}
+HELP_KEYWORDS = {"help", "info", "?"}
+
+# Registered with the carrier as the HELP response: every HELP reply starts
+# with exactly this line (see docs/toll_free_verification.txt).
+HELP_COMPLIANCE = (
+    "Personal Assistant: your personal daily reminder service. Up to about 10 msgs/day. "
+    "Msg & data rates may apply. Reply STOP to opt out."
+)
+HELP_NOT_SUBSCRIBED = HELP_COMPLIANCE + "\nText JOIN to start your daily reminder."
 
 OPT_IN_CONFIRMATION = (
     "Personal Assistant: You're subscribed to 1 daily reminder text plus replies to "
@@ -72,5 +81,7 @@ def handle_consent(db: Database, text: str) -> tuple[bool, str | None]:
         set_opted_in(db, True, source="sms")
         return True, OPT_IN_CONFIRMATION
     if not is_opted_in(db):
+        if word in HELP_KEYWORDS:
+            return True, HELP_NOT_SUBSCRIBED
         return True, NOT_SUBSCRIBED
     return False, None

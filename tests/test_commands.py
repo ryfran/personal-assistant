@@ -8,10 +8,19 @@ def run(db, text, llm=False):
     return commands.try_handle(db, text, TODAY, llm_available=llm)
 
 
-def test_help(db):
-    assert "DONE 1" in run(db, "help")
-    assert "ADD Jane Smith" in run(db, "HELP")
-    assert "Or just ask" in run(db, "?", llm=True)
+def test_help_starts_with_registered_line(db):
+    from pa.consent import HELP_COMPLIANCE
+
+    for text in ("help", "HELP", "Info", "?"):
+        assert run(db, text).startswith(HELP_COMPLIANCE + "\n")
+    assert run(db, "help", llm=True) == HELP_COMPLIANCE + "\n" + commands.HELP_COMMANDS_LLM
+    assert "ADD Name" in run(db, "help")
+
+
+def test_commands_gives_details(db):
+    assert "DONE 1 (or DONE Jane Smith)" in run(db, "commands")
+    assert "ADD Jane Smith" in run(db, "COMMANDS")
+    assert "Or just ask" in run(db, "commands", llm=True)
 
 
 def test_unknown_text_returns_none(db):
