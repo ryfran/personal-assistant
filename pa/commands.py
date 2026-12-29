@@ -33,7 +33,8 @@ Things you can text me:
 DONE 1 (or DONE Jane Smith) - log that you reached out
 PREVIEW - see today's message
 CONNECTIONS / SECTIONS - see what's set up
-PAUSE / RESUME - stop or restart daily texts"""
+PAUSE / RESUME - stop or restart daily texts
+STOP - unsubscribe completely (JOIN to rejoin)"""
 
 HELP_LLM_EXTRA = """
 Or just ask, e.g. "add Sam Lee, sam@x.com, every 2 months" or "move the quote to the top\""""

@@ -1,0 +1,103 @@
+TOLL-FREE VERIFICATION - PERSONAL ASSISTANT (SOLE PROPRIETOR)
+=============================================================
+Copy each section into the matching field of Twilio's Toll-Free Verification
+form. Replace [bracketed] placeholders. A Trust Hub Primary Customer Profile
+must exist first (Twilio Console > Trust Hub).
+
+
+BUSINESS INFORMATION
+--------------------
+Business type:            Sole Proprietor (no business registration number / EIN needed)
+Business name:            [Your full legal name]
+Business website:         https://github.com/ryfran/personal-assistant
+Notification email:       [Your email]
+
+
+USE CASE CATEGORY
+-----------------
+Account Notifications (or the closest personal-notification category offered)
+
+
+MESSAGE VOLUME
+--------------
+The lowest tier offered (expected: about 1-10 messages per day, 1 recipient)
+
+
+USE CASE SUMMARY
+----------------
+A personal productivity assistant that I built and run for my own use. It
+texts exactly one recipient - me, the account owner - one scheduled daily
+reminder (professional-networking follow-up reminders and a quote of the
+day), and replies to texts I send it: I can confirm tasks (e.g. "DONE 1"),
+ask about my stored reminders, or change what the daily reminder contains.
+Texts from any other phone number are ignored and never answered. No
+marketing, no third-party recipients, no lead generation, no purchased or
+shared phone lists. Source code and documentation:
+https://github.com/ryfran/personal-assistant
+
+
+OPT-IN TYPE
+-----------
+Via Text (VIA_TEXT)
+
+
+OPT-IN WORKFLOW DESCRIPTION
+---------------------------
+The only recipient is the owner. Nothing is sent until the owner opts in by
+texting the keyword JOIN (or SUBSCRIBE) to this toll-free number. The
+assistant replies with a confirmation that states the message frequency,
+that message and data rates may apply, and how to get help (HELP) or opt
+out (STOP). Before opting in, any other text receives only a prompt to text
+JOIN. The software can only send to, and only responds to, the single owner
+phone number set in its private configuration; there is no way to add other
+recipients. Opt-out: replying STOP (or UNSUBSCRIBE, CANCEL, END, QUIT) stops
+all messages immediately. Documented at:
+https://github.com/ryfran/personal-assistant#sms-consent-and-opt-out
+
+
+OPT-IN IMAGE URL (proof of opt-in workflow)
+-------------------------------------------
+https://raw.githubusercontent.com/ryfran/personal-assistant/main/docs/opt-in-flow.png
+
+
+OPT-IN KEYWORDS
+---------------
+JOIN, SUBSCRIBE
+
+
+OPT-IN CONFIRMATION MESSAGE
+---------------------------
+Personal Assistant: You're subscribed to 1 daily reminder text plus replies to your messages. Msg & data rates may apply. Reply HELP for help, STOP to opt out.
+
+
+HELP MESSAGE SAMPLE
+-------------------
+Personal Assistant: your personal daily reminder service. Up to about 10 msgs/day. Msg & data rates may apply. Reply STOP to opt out.
+
+
+PRODUCTION MESSAGE SAMPLE
+-------------------------
+Good morning! It's Tuesday, December 29.
+
+NETWORKING
+1. Jane Smith (jane@example.com) - last contact 45d ago
+2. Tom Okafor - never contacted
+Reply DONE 1 (or a name) once you've reached out.
+
+QUOTE OF THE DAY
+"How we spend our days is, of course, how we spend our lives." - Annie Dillard
+
+Reply HELP for help, STOP to opt out.
+
+
+ADDITIONAL SAMPLES (if more are requested)
+------------------------------------------
+Nice work! Logged contact with Jane Smith.
+
+Done: added a "Word of the Day" section at the bottom of your daily message.
+
+
+AGE-GATED CONTENT:  No
+EMBEDDED LINKS:     No
+PRIVACY POLICY / TERMS URL (optional):
+https://github.com/ryfran/personal-assistant#sms-consent-and-opt-out

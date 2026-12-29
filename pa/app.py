@@ -14,7 +14,7 @@ from datetime import date, datetime
 from importlib import resources
 from zoneinfo import ZoneInfo
 
-from pa import __version__, commands, store
+from pa import __version__, commands, consent, store
 from pa.agent import handle_request
 from pa.channels import Channel, make_channel
 from pa.config import Settings
@@ -87,6 +87,10 @@ class Assistant:
     def send_daily_reminder(self, today: date | None = None, force: bool = False) -> str | None:
         """Build and send today's reminder. Returns the text, or None if skipped."""
         today = today or self.today()
+        # Consent is never bypassed, not even with force=True.
+        if not consent.is_opted_in(self.db):
+            log.info("Owner hasn't opted in by text (JOIN) yet; not sending")
+            return None
         if not force:
             if self.db.get_meta("paused") == "1":
                 log.info("Daily message paused; skipping")
@@ -116,6 +120,7 @@ class Assistant:
             (now.hour, now.minute) >= (hh, mm)
             and self.db.get_meta("last_sent_date") != now.date().isoformat()
             and self.db.get_meta("paused") != "1"
+            and consent.is_opted_in(self.db)
         )
 
     # ---------------------------------------- types 2 & 3: request/response
@@ -130,8 +135,20 @@ class Assistant:
             return None
 
         with self._inbound_lock:
+            # Opt-outs are honoured even when rate-limited, and never answered
+            # (Twilio sends the confirmation itself).
+            if consent.keyword(text) in consent.STOP_KEYWORDS:
+                consent.handle_consent(self.db, text)
+                self.db.log_message("in", "consent", text)
+                return None
             if over_rate_limit(self.db, self.settings.rate_limit_per_hour):
                 return RATE_LIMIT_REPLY
+            handled, reply = consent.handle_consent(self.db, text)
+            if handled:
+                self.db.log_message("in", "consent", text)
+                if reply:
+                    self.db.log_message("out", "consent", reply)
+                return reply
             today = self.today()
             reply = commands.try_handle(self.db, text, today, self.llm is not None, llm=self.llm)
             # The inbound text is logged only after handling, so the agent's

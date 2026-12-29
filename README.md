@@ -22,7 +22,7 @@ copy .env.example .env          # then edit .env
 .venv\Scripts\python -m pa chat # text the assistant from your terminal
 ```
 
-In `chat`, try: `ADD Jane Smith, jane@x.com, every 30 days, high priority`, then `/send`
+In `chat`, first text `JOIN` (the opt-in; see below), then try: `ADD Jane Smith, jane@x.com, every 30 days, high priority`, then `/send`
 (sends today's reminder), then `DONE 1`, then `CONNECTIONS`.
 
 With `ANTHROPIC_API_KEY` set in `.env`, you can text in plain English, e.g.
@@ -96,13 +96,19 @@ examples/plugins example instance plugin (countdown section)
 ## SMS consent and opt-out
 
 This is a personal project with exactly **one** SMS recipient: the person running it.
-- **Opt-in:** the owner opts in by putting their own mobile number in `PA_OWNER_PHONE` in their private `.env` file
-  and starting the service. The app sends texts only to that number and replies only to texts from it.
-  It has no way to add other recipients, and texts from any other number are ignored.
+
+- **Opt-in by text:** nothing is sent until the owner texts **JOIN** (or **SUBSCRIBE**) to the assistant's number.
+  The assistant confirms with: *"Personal Assistant: You're subscribed to 1 daily reminder text plus replies to your
+  messages. Msg & data rates may apply. Reply HELP for help, STOP to opt out."* Before opting in, any other text
+  gets only a prompt to text JOIN. (Code: `pa/consent.py`.)
+- **One recipient only:** the app sends only to the owner's number (`PA_OWNER_PHONE` in their private `.env`)
+  and ignores texts from any other number. It has no way to add other recipients.
 - **Volume:** one scheduled daily message, plus replies to the owner's own texts (about 1–10 per day).
-- **Opt-out:** reply **STOP** at any time (handled by Twilio's opt-out management), or stop the service.
-  Reply **START** to resubscribe. Each daily message ends with "Reply HELP for help, STOP to opt out."
-- **Content:** personal reminders only. No marketing, no links, no third-party recipients.
+- **Opt-out:** reply **STOP** (or UNSUBSCRIBE, CANCEL, END, QUIT) at any time. All messages stop immediately.
+  START re-subscribes. Each daily message ends with "Reply HELP for help, STOP to opt out."
+- **Content:** personal reminders only. No marketing, no links, no third-party recipients, no data sharing.
+
+![SMS opt-in workflow](docs/opt-in-flow.png)
 
 ## Security summary
 - Only `PA_OWNER_PHONE` is served; other senders get no reply.

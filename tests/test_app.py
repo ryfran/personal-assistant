@@ -16,6 +16,13 @@ from pa.server import create_app
 from conftest import OWNER, TODAY, FakeLLM, response, text_block
 
 
+@pytest.fixture(autouse=True)
+def _owner_opted_in(db):
+    """These tests cover normal operation, so the owner has already texted JOIN.
+    Opt-in behaviour itself is tested in test_consent.py."""
+    db.set_meta("opted_in", "1")
+
+
 # --------------------------------------------------------------- assistant
 def test_new_instance_is_seeded_with_defaults(assistant):
     types = [s.type for s in store.list_sections(assistant.db)]

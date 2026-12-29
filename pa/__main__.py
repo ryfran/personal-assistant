@@ -45,6 +45,9 @@ def cmd_chat(settings, args) -> int:
         settings = dataclasses.replace(settings, owner_phone=DEMO_PHONE)
     assistant = _assistant(dataclasses.replace(settings, channel="console"), channel=ConsoleChannel())
     print("Texting your assistant. Type a message, '/send' for today's reminder, '/quit' to exit.")
+    from pa import consent
+    if not consent.is_opted_in(assistant.db):
+        print("You haven't opted in yet: text JOIN to start receiving the daily message.")
     while True:
         try:
             text = input("\nyou> ").strip()
@@ -54,7 +57,8 @@ def cmd_chat(settings, args) -> int:
         if text in ("/quit", "/exit"):
             return 0
         if text == "/send":
-            assistant.send_daily_reminder(force=True)
+            if assistant.send_daily_reminder(force=True) is None:
+                print("(Not sent: text JOIN first to opt in to the daily message.)")
             continue
         if text:
             assistant.reply_to(settings.owner_phone, text)
