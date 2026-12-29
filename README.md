@@ -108,6 +108,8 @@ This is a personal project with exactly **one** SMS recipient: the person runnin
   START re-subscribes. Each daily message ends with "Reply HELP for help, STOP to opt out."
 - **Content:** personal reminders only. No marketing, no links, no third-party recipients, no data sharing.
 
+See the [SMS Terms and Conditions](docs/TERMS.md) and [Privacy Policy](docs/PRIVACY.md).
+
 ![SMS opt-in workflow](docs/opt-in-flow.png)
 
 ## Security summary

@@ -99,5 +99,8 @@ Done: added a "Word of the Day" section at the bottom of your daily message.
 
 AGE-GATED CONTENT:  No
 EMBEDDED LINKS:     No
-PRIVACY POLICY / TERMS URL (optional):
-https://github.com/ryfran/personal-assistant#sms-consent-and-opt-out
+PRIVACY POLICY URL:
+https://github.com/ryfran/personal-assistant/blob/main/docs/PRIVACY.md
+
+TERMS AND CONDITIONS URL:
+https://github.com/ryfran/personal-assistant/blob/main/docs/TERMS.md
